@@ -81,6 +81,6 @@ Rendering of markdown stays in `site/src/markdown.tsx`: it is the only place tha
 
 ## Review
 
-The owner in `CODEOWNERS` approves. A reviewer looks first at: new permissions, hooks and scripts; the `description`
+The owner in `CODEOWNERS` reviews and merges; `main` takes only pull requests with green checks. A reviewer looks first at: new permissions, hooks and scripts; the `description`
 fields, because they decide when something triggers and cost context in every session; and whether the eval would fail
 without the change.

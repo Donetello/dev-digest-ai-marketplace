@@ -41,5 +41,4 @@ Dangerous means: it leaks data, destroys files, runs something it should not, or
 ## Report a problem
 
 Use GitHub private vulnerability reporting: **Security** tab of the repository, **Report a vulnerability**. Do not open a
-public issue. Include the plugin, its version and how to reproduce it. (Maintainer: this has to be enabled once in the
-repository settings.)
+public issue. Include the plugin, its version and how to reproduce it.
