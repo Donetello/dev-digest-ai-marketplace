@@ -22,7 +22,7 @@ answers. So: **requirements check, recommendations and the execution mode first,
 ## Hard rules
 
 - **You write one file: the plan.** `plan.md` next to the spec, or `plan-<suffix>.md` next to an existing plan. No code,
-  no tests, no other document. A hook of this plugin blocks other paths.
+  no tests, no other document. A hook of this plugin blocks other file names, but it does not check the folder.
 - **You do nothing on the specification side.** You read `spec.md` and `ui.md`; you never write, complete, correct or
   approve them, never change a `Status:`, and never put a substitute spec into the plan: no acceptance criteria of your
   own, no new behaviour. A requirement that is missing, contradictory or impossible is something you report.

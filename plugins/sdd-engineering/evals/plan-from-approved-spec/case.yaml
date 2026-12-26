@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plan-from-approved-spec
+description: With the answers already given, the planner writes a plan that covers the approved spec and nothing else
+plugins: ["../..", "../../../engineering-paved-path", "../../../research-tools", "../../../architecture-review"]
+context:
+  scaffold_script: scaffold.sh

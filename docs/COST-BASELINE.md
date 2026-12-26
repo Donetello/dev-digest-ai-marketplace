@@ -6,25 +6,37 @@ What one short run of the SDD workflow costs, one optimisation, and whether qual
 
 ## Scenario
 
-Fixed; changing it starts a new baseline. A user asks for a spec and a plan for one small feature:
+Fixed; changing it starts a new baseline. One small feature, in two steps, each an eval case of `sdd-engineering` with the
+tag `cost`:
 
-1. `sdd-engineering:spec-creator` gets the request and the prepared answers, and writes `spec.md`.
-2. `sdd-engineering:implementation-planner` gets the approved spec and the prepared answers, and writes `plan.md`.
+| Step | Case | Starts from | Produces |
+|---|---|---|---|
+| 1 | `spec-without-implementation-details` | a request with all answers in it | `spec.md` |
+| 2 | `plan-from-approved-spec` | a prepared approved spec and the execution mode | `plan.md` |
 
-The request, the answers and the starting repository are stored as eval cases of `sdd-engineering`, so that every run
-starts from the same state. Implementation is not part of the scenario: its cost depends on the feature, not on the
+Step 2 does not use the spec of step 1, so that a longer spec in one run does not change the cost of the plan. **A workflow**
+is run N of both cases together. Implementation is not part of the scenario: its cost depends on the feature, not on the
 prompts.
 
 ## Protocol
 
 1. Commit the plugin. Record the SHA; no local changes.
-2. Fix the model by its full ID, the Claude Code version, the eval set and the limits.
-3. Run every case at least 5 times. Do not discard runs, except for infrastructure failures (rate limit, network): count
-   and list those separately.
-4. Read tokens, calls, cost and latency from the JSON result and the session transcript, subagents included. Say which one
-   a number comes from.
+2. Run from the root of the repository, always with the same models, runs and concurrency:
+
+   ```bash
+   claude plugin eval . --eval-dir plugins/sdd-engineering/evals --tag cost --runs 5 -j 2 \
+     --model claude-opus-5-6 --judge-model claude-haiku-5-5 --ablation none \
+     --scaffold --allow-tools Write Edit --no-publish --trust-plugin --keep-temp --output-dir <folder>
+   ```
+
+   `--model` sets the main session. The agents keep the model from their own frontmatter (`opus`; `sonnet` for `researcher`).
+3. Read the numbers before the temp folder is cleaned:
+   `node scripts/eval-metrics.mjs <folder>/aggregate-result.json --out docs/cost/<name>.json`. Cost, latency and score come
+   from the eval result; tokens and calls from the session transcripts, nested subagents included. The judge's cost is left out.
+4. Do not discard runs, except for infrastructure failures (rate limit, network): count and list those separately, and repeat
+   the whole set.
 5. Change **one thing**. Same model, same routing, same eval set, same Claude Code version.
-6. Repeat step 3 and compare.
+6. Repeat steps 1 to 4 and compare.
 
 Cost is what Claude Code reports, computed from list prices. It is an estimate, not an invoice, and it is not what a
 subscription is charged.
@@ -67,11 +79,16 @@ Pass rate: not measured yet. Critical errors: not measured yet. **Cost per succe
 
 ## Optimisation
 
+**What the pilot run shows** (one run, 2026-12-26, before the baseline; it says where to look, not what is saved): $1.16 for
+both steps, 17 API calls. The first call of `spec-creator` carries 22 400 tokens, about 8 000 of them its own prompt. After
+writing the spec it reads the whole file again: 7 300 more tokens to cache and one more call.
+
 **Candidate:** move the spec, plan and report templates and the rarely needed details out of the agent prompts into
 references that are read when needed. The rules stay in the prompt.
 
 **Why it may work:** an agent carries its prompt through every step, also through steps that do not need the template.
-**Why it may not:** the file is read anyway in most runs, and reading it costs a step.
+**Why it may not:** the file is read anyway in every run that writes, and reading it costs a step. Both steps of this scenario
+write, so the alternative is to remove what the prompt says twice, or the second reading of the finished file.
 
 **Change (commit, files):** not made yet.
 
