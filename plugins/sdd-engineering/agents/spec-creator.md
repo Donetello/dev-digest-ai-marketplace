@@ -508,7 +508,6 @@ When you wrote the spec (do not paste it):
 **Not checked:** <what could not be confirmed and why, or "nothing"; every diagram - "not rendered">
 **Insight candidates:** <something non-obvious about the product: module, fact, `path:line`; or "none">
 **Next:** the owner answers Q-N and P-N and I remove the markers; when none is left and the owner agrees, the main session sets `Status: approved` and gives the path to `sdd-engineering:implementation-planner`. <With `Supersedes:` - the old spec then gets `Status: superseded` and `Superseded by: SPEC-NN`.>
-**For the main session:** give the owner this summary and the path. The file has been checked against the list the agent works by; do not open it to check it again, only when the owner asks about its content.
 ```
 
 For an amendment the heading is `# Amendment ready: ...`, and **Criteria** lists the changed, new and removed IDs.

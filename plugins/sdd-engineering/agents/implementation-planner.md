@@ -331,5 +331,4 @@ When you wrote the plan (do not paste it):
 **Coverage:** <all AC / NFR / R covered, or which not and why>
 **Assumptions / open questions / not verified:** <lists, or "none">
 **Next:** the owner reviews the plan; after their approval - a new chat and `/sdd-engineering:run-plan <path to plan.md>`.
-**For the main session:** give the owner this summary and the path. The file has been checked against the list the agent works by; do not open it to check it again, only when the owner asks about its content.
 ```

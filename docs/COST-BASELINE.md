@@ -144,6 +144,10 @@ Claude Code version, cold cache. Raw numbers: [cost/after-no-rereading.json](cos
 **Decision: not accepted as a saving - no measurable difference.** The rule above asks for more than the spread of the
 baseline, $0.18 and 21 s; the difference is $0.05 and 3 s. A permutation test on the cost of the ten runs says the same (p = 0.30).
 
+**What stays in the plugin:** the agents do not open their finished file again. The request to the main session was removed after
+the measurement: it was mostly not followed, and the main session's look at the file is the only independent one before
+the owner's. This final combination was not measured, and no saving is claimed for it.
+
 **What the transcripts show:**
 
 - `spec-creator` followed the change in 5 of 5 runs. Its cache writes fell from $0.150 - $0.174 to $0.113 - $0.139 in runs 2 to 5,
