@@ -31,7 +31,7 @@ gate) and the skills of `engineering-paved-path` (rules for the plan and the cod
 ## Install
 
 ```text
-/plugin marketplace add Donetello/dev-digest-ai-marketplace
+/plugin marketplace add https://github.com/Donetello/dev-digest-ai-marketplace.git
 /plugin install sdd-engineering@dev-digest-ai-marketplace
 ```
 

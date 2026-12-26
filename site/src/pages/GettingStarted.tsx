@@ -4,6 +4,8 @@ import { Command } from '../ui';
 
 export function GettingStarted({ catalog }: { catalog: Catalog }) {
   const { name, repo } = catalog.marketplace;
+  // Not the short owner/repo: with it, the versions of dependencies are looked up over SSH, which fails without a key.
+  const address = `https://github.com/${repo}.git`;
   // The plugin that brings the most others with it is the one to start with.
   const main = [...catalog.plugins].sort((a, b) => b.dependencies.length - a.dependencies.length)[0];
   if (!main) return <><h1 tabIndex={-1}>Getting started</h1><p>The catalog has no plugins yet.</p></>;
@@ -15,7 +17,7 @@ export function GettingStarted({ catalog }: { catalog: Catalog }) {
       {!main.released && <p className="note">Version {main.version} is not released yet: until it is, you install the current state of the main branch.</p>}
 
       <h2>Add the marketplace</h2>
-      <Command text={`claude plugin marketplace add ${repo} --scope project`} />
+      <Command text={`claude plugin marketplace add ${address} --scope project`} />
       <p>Project scope writes to <code>.claude/settings.json</code>, so your team gets the same setup. Leave it out to install for yourself only.</p>
 
       <h2>Install</h2>
@@ -37,7 +39,7 @@ export function GettingStarted({ catalog }: { catalog: Catalog }) {
       <h2>Go back to the stable version</h2>
       <p>There is no rollback command. Going back means installing from the stable channel, a marketplace of its own.</p>
       <Command text={`claude plugin uninstall ${id} --scope project --prune -y`} />
-      <Command text={`claude plugin marketplace add ${repo}#stable --scope project`} />
+      <Command text={`claude plugin marketplace add ${address}#stable --scope project`} />
       <Command text={`claude plugin install ${main.name}@${name}-stable --scope project`} />
       <p>
         What happens to your files, and how to return: <a href={`https://github.com/${repo}/blob/${catalog.commit}/docs/RELEASES.md#channels`} rel="noopener noreferrer">Releases</a>.

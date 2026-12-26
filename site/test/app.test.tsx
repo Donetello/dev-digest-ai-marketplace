@@ -95,6 +95,14 @@ test.each(['#/plugin/nope', '#/artifact/nope', '#/nope', '#/plugin', '#/plugin/z
   await title('Not found');
 });
 
+test('getting started adds the marketplace by its HTTPS address, for both channels', async () => {
+  await open('#/getting-started');
+  await title('Getting started');
+  const commands = [...document.querySelectorAll('main code')].map((c) => c.textContent).filter((c) => c?.includes('marketplace add'));
+  const address = `https://github.com/${catalog.marketplace.repo}.git`;
+  expect(commands).toEqual([`claude plugin marketplace add ${address} --scope project`, `claude plugin marketplace add ${address}#stable --scope project`]);
+});
+
 test.each([['#/whats-new', /new/], ['#/getting-started', 'Getting started'], ['#/artifact/sdd-engineering--agent--spec-creator', 'spec-creator']])('%s opens', async (hash, name) => {
   await open(hash);
   await title(name);

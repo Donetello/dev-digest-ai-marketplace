@@ -17,11 +17,14 @@ from the DevDigest project so that any repository can install them.
 In a terminal, in the project that should use the workflow:
 
 ```bash
-claude plugin marketplace add Donetello/dev-digest-ai-marketplace --scope project
+claude plugin marketplace add https://github.com/Donetello/dev-digest-ai-marketplace.git --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
 ```
 
 or inside a session: `/plugin install sdd-engineering@dev-digest-ai-marketplace`.
+
+Use the HTTPS address, not the short `owner/repo`: with the short form Claude Code looks up the released versions of the
+dependencies over SSH, and without an SSH key for GitHub it installs the current state of `main` instead.
 
 The dependencies are installed with it. Then start a new session or run `/reload-plugins`, and check:
 

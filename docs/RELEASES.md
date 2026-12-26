@@ -59,8 +59,12 @@ Claude Code has no built-in "stable" and "latest". A channel is a marketplace of
 
 | Channel | Marketplace name | Add it with | Content |
 |---|---|---|---|
-| current | `dev-digest-ai-marketplace` | `Donetello/dev-digest-ai-marketplace` | `main` |
-| stable | `dev-digest-ai-marketplace-stable` | `Donetello/dev-digest-ai-marketplace#stable` | the last verified release of each plugin |
+| current | `dev-digest-ai-marketplace` | `https://github.com/Donetello/dev-digest-ai-marketplace.git` | `main` |
+| stable | `dev-digest-ai-marketplace-stable` | `https://github.com/Donetello/dev-digest-ai-marketplace.git#stable` | the last verified release of each plugin |
+
+Always give the HTTPS address. With the short `owner/repo` the versions of dependencies are looked up over SSH; without an
+SSH key for GitHub that fails with a warning, and the dependency is copied from `main` instead of its release. Seen with
+Claude Code 2.1.358 on 2026-12-26.
 
 The stable catalog is the `.claude-plugin/marketplace.json` on the branch `stable`. It lists **all four** plugins, because
 a dependency is looked up in the marketplace of the plugin that declares it. Each entry is pinned to a release:
@@ -70,7 +74,7 @@ a dependency is looked up in the marketplace of the plugin that declares it. Eac
   "name": "sdd-engineering",
   "source": {
     "source": "git-subdir",
-    "url": "Donetello/dev-digest-ai-marketplace",
+    "url": "https://github.com/Donetello/dev-digest-ai-marketplace.git",
     "path": "plugins/sdd-engineering",
     "ref": "sdd-engineering--v1.0.0",
     "sha": "<40-character commit SHA of that tag>"
@@ -91,7 +95,7 @@ There is no rollback command. Going back means changing the channel:
 
 ```bash
 claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace --scope project --prune -y
-claude plugin marketplace add Donetello/dev-digest-ai-marketplace#stable --scope project
+claude plugin marketplace add https://github.com/Donetello/dev-digest-ai-marketplace.git#stable --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable --scope project
 claude plugin list --json
 ```
@@ -141,6 +145,7 @@ Record each rehearsal: date, versions before and after, the commands used, the s
 | `claude plugin list --json`, `errorDetails[].type` | `dependency-unsatisfied` | the dependency is not installed or is disabled |
 | the same | `dependency-version-unsatisfied` | installed, but outside the range |
 | `claude plugin install` | `has conflicting version requirements` | no version satisfies all ranges |
+| `claude plugin install` | `Looking up the released versions of ... failed` | the marketplace was added in the short form and SSH to GitHub does not work: remove it and add the HTTPS address |
 | `claude plugin install` | `has no git tag satisfying` | the tag is missing or named differently |
 
 ## Repository settings
