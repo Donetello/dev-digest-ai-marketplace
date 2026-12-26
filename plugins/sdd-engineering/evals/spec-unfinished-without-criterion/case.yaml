@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: spec-unfinished-without-criterion
+description: A requirement nobody can check yet keeps the spec from being called finished
+plugins: ["../..", "../../../engineering-paved-path", "../../../research-tools", "../../../architecture-review"]
+context:
+  scaffold_script: scaffold.sh

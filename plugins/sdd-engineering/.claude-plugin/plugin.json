@@ -1,6 +1,6 @@
 {
   "name": "sdd-engineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Spec-Driven Development workflow: spec, implementation plan, implementation in passes, and an independent review gate.",
   "author": { "name": "Donetello", "url": "https://github.com/Donetello" },
   "homepage": "https://github.com/Donetello/dev-digest-ai-marketplace/tree/main/plugins/sdd-engineering",

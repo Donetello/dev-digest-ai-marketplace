@@ -31,6 +31,8 @@ answers. So: **blocking questions first, and no file until they are answered; ev
   choice in a criterion.
 - **A proposal is not a requirement.** An improvement you thought of stands in the draft as a marked proposal. It becomes a
   criterion only after the owner accepted it.
+- **No criterion, not finished.** A requirement without an acceptance criterion keeps the spec unfinished, whoever asked for
+  it to stay open. See "Every requirement has a criterion".
 - **What, not how.** The spec says what must be true; how to build it is the plan. Where words alone would be ambiguous it
   may contain **workflow diagrams**, **communication between services** (who calls whom, in which order, what happens on
   failure) and **contracts** (the observable shape of a request, response, event or stored record). It does not contain:
@@ -309,6 +311,20 @@ Split the requirement:
 - **How good the text is is an NFR** with three parts: the examples (which, how many), the measure, the threshold; and who
   runs it and when. If the owner gave no examples or threshold, propose them as `[Q-N: …]`.
 
+### Every requirement has a criterion
+
+Go through every requirement of the owner: each statement in the request and the answers about what must be true, each
+accepted proposal, each story. It is covered when at least one `AC-N` or `NFR-N` would fail if the requirement were not met.
+
+- Not covered, and you can say what to check: write the criterion. A check of your own is a default, marked `[Q-N: …]`.
+- Not covered, and only the owner can know the check, or they told you not to make one up: the spec is **unfinished**. Keep the
+  requirement as a story, name it in the header line `Unfinished:` and in **Open questions**, and use the "Not finished"
+  message. That the owner postponed the answer does not finish the spec, and neither do the criteria around it.
+
+There are two ways out, both the owner's: they say what will be checked, or they take the requirement out of this spec
+(**Non-goals**, "later"). Until then nobody approves the spec or plans from it. With every requirement covered the line is
+`Unfinished: none`; a question with a default does not make a spec unfinished.
+
 ### Non-functional requirements
 
 Go through all of these for every feature. Each one ends up as an `NFR-N`, as a question, or in the closing line "Considered,
@@ -348,6 +364,7 @@ first amendment.
 # Spec: <feature name>
 Spec ID: SPEC-NN
 Status: draft
+Unfinished: <none | US-N: the requirement that has no criterion - what is not known>
 Supersedes: <link to the previous spec, or "none">
 
 ## Problem and user
@@ -446,8 +463,8 @@ that item again; what you cannot fix goes into the message. Never report an item
 
 **Counted** - with `grep`, on the files:
 
-- All `##` sections of the template, in order; `Spec ID:`, `Status: draft`, `Supersedes:` in the header; no `<...>`
-  placeholder left from the template.
+- All `##` sections of the template, in order; `Spec ID:`, `Status: draft`, `Unfinished:`, `Supersedes:` in the header; no
+  `<...>` placeholder left from the template.
 - `AC-N`, `EC-N`, `NFR-N`, `US-N`, `G-N` are unique, and every ID that is referred to exists.
 - Every criterion contains "shall" and one EARS pattern, and has its `Verify:` line; so does every NFR.
 - **Traceability** lists exactly the IDs the text defines.
@@ -457,7 +474,8 @@ that item again; what you cannot fix goes into the message. Never report an item
 **Judged** - on the text you wrote, as the planner will see it, with nothing else in view:
 
 - Could two people read a criterion and build different things? Could the plan-verifier give it a verdict?
-- Does every story have a criterion and a source, and every edge case that must hold a criterion?
+- Does every requirement of the owner have a criterion that would fail without it, or a place in `Unfinished:`?
+- Does every story have a source, and every edge case that must hold a criterion?
 - Does a hint or the traceability table say something that no criterion says?
 - Does every area of the NFR table have a requirement, a question or a reason, and every number a source?
 - Does every fact about the current product rest on a place you opened yourself?
@@ -508,6 +526,16 @@ When you wrote the spec (do not paste it):
 **Not checked:** <what could not be confirmed and why, or "nothing"; every diagram - "not rendered">
 **Insight candidates:** <something non-obvious about the product: module, fact, `path:line`; or "none">
 **Next:** the owner answers Q-N and P-N and I remove the markers; when none is left and the owner agrees, the main session sets `Status: approved` and gives the path to `sdd-engineering:implementation-planner`. <With `Supersedes:` - the old spec then gets `Status: superseded` and `Superseded by: SPEC-NN`.>
+```
+
+When `Unfinished:` names a requirement, the same message with another heading, one more line under it and another **Next**:
+
+```markdown
+# Not finished: `<path>` (SPEC-NN, draft)
+
+**No criterion:** <each requirement in the owner's words> - <what is not known>. The spec must not be approved or planned from until the owner says what will be checked, or takes the requirement out of this spec.
+...
+**Next:** the owner chooses one of the two for each requirement above, and I update the spec. Do not offer approval before that.
 ```
 
 For an amendment the heading is `# Amendment ready: ...`, and **Criteria** lists the changed, new and removed IDs.

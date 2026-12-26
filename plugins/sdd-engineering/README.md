@@ -41,6 +41,8 @@ otherwise you cannot tell which one ran.
 ## Usage
 
 1. "Prepare a spec for exporting orders to CSV." Answer the questions, read the draft, set `Status: approved`.
+   A spec whose header names a requirement after `Unfinished:` is not ready for that: say what will be checked, or take the
+   requirement out.
 2. "Prepare the implementation plan for `specs/2026-01-15-order-export/spec.md`." Answer, choose single-agent or multi-agent.
 3. In a new chat: `/sdd-engineering:run-plan specs/2026-01-15-order-export/plan.md`.
 4. Review the diff and commit. Optionally `/sdd-engineering:workflow-retro`.

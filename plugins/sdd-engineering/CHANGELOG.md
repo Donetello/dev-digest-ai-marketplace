@@ -2,6 +2,19 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.1.0] - Unreleased
+
+### Added
+
+- `spec-creator` does not call a spec finished while a requirement has no acceptance criterion. It names the requirement in a
+  new header line, `Unfinished:`, and asks the owner to say what will be checked or to take it out. A spec without open
+  requirements says `Unfinished: none`. Specs written by 1.0.0 have no such line and stay valid.
+- Eval `spec-unfinished-without-criterion`.
+
+### Changed
+
+- The install command uses the HTTPS address of the marketplace.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added
