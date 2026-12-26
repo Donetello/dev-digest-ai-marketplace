@@ -1,0 +1,10 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "Read-only researcher agent: answers one concrete question about a repository or an external library with evidence and an explicit list of what was not found.",
+  "author": { "name": "Donetello", "url": "https://github.com/Donetello" },
+  "homepage": "https://github.com/Donetello/dev-digest-ai-marketplace/tree/main/plugins/research-tools",
+  "repository": "https://github.com/Donetello/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": ["research", "agent", "read-only", "documentation"]
+}

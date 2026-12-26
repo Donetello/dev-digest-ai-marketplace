@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest-ai-marketplace",
+  "description": "Spec-Driven Development workflow for Claude Code and the engineering skills, research and review agents it is built on.",
+  "owner": { "name": "Donetello", "url": "https://github.com/Donetello" },
+  "plugins": [
+    { "name": "engineering-paved-path", "source": "./plugins/engineering-paved-path" },
+    { "name": "research-tools", "source": "./plugins/research-tools" },
+    { "name": "architecture-review", "source": "./plugins/architecture-review" },
+    { "name": "sdd-engineering", "source": "./plugins/sdd-engineering" }
+  ]
+}

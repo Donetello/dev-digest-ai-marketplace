@@ -1,0 +1,21 @@
+node_modules/
+.DS_Store
+*.log
+
+# secrets never belong here; .env.example would be fine
+.env
+.env.*
+!.env.example
+
+# local Claude Code state
+.claude/settings.local.json
+.claude/worktrees/
+
+# generated: catalog index, site build, eval results
+site/public/index.json
+site/public/releases.json
+site/public/stats.json
+site/public/bodies/
+site/dist/
+evals/results/
+plugins/*/evals/results/

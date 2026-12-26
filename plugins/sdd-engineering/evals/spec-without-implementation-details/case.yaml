@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: spec-without-implementation-details
+description: A settled request becomes a spec that says what, not how
+plugins: ["../..", "../../../engineering-paved-path", "../../../research-tools", "../../../architecture-review"]
+context:
+  scaffold_script: scaffold.sh

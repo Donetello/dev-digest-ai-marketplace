@@ -1,0 +1,15 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-Driven Development workflow: spec, implementation plan, implementation in passes, and an independent review gate.",
+  "author": { "name": "Donetello", "url": "https://github.com/Donetello" },
+  "homepage": "https://github.com/Donetello/dev-digest-ai-marketplace/tree/main/plugins/sdd-engineering",
+  "repository": "https://github.com/Donetello/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": ["sdd", "spec-driven-development", "workflow", "planning", "agents"],
+  "dependencies": [
+    { "name": "engineering-paved-path", "version": "^1.0.0" },
+    { "name": "research-tools", "version": "^1.0.0" },
+    { "name": "architecture-review", "version": "^1.0.0" }
+  ]
+}

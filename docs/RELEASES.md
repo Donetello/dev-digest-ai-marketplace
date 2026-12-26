@@ -1,0 +1,148 @@
+# Releases
+
+Each plugin has its own version, tag and changelog. A change of the catalog site or docs releases nothing.
+
+## Versions
+
+The version lives only in `plugins/<plugin>/.claude-plugin/plugin.json`. Prompts are behaviour, so SemVer applies to what
+a user or another plugin notices:
+
+| Bump | When | Example |
+|---|---|---|
+| patch | wording, fixes, less context; same behaviour | a duplicated paragraph removed, evals unchanged |
+| minor | new or stricter behaviour that existing use survives | `spec-creator` refuses to finish without acceptance criteria |
+| major | a component is removed or renamed; an output format others read changes; a new permission is required; the minimum Claude Code version goes up | a column removed from the verifier's matrix |
+
+Users get an update only when the version changes: updates are found by comparing versions.
+
+## Tags
+
+`<plugin>--v<version>`, for example `sdd-engineering--v1.0.0`. Dependency ranges are resolved against these tags in this
+repository, so the names are not a matter of taste. A tag is **immutable**: it points forever at the commit that passed CI.
+Never use `--force`, never move one.
+
+## Release
+
+1. The pull request with the new version and changelog is merged, and CI is green on `main`.
+2. Evals of the plugin were run on that commit; the scores are in the pull request.
+3. Replace `Unreleased` in `CHANGELOG.md` with the date (as part of the pull request, not after the tag).
+4. From a clean checkout of `main`, dependencies first:
+
+   ```bash
+   claude plugin tag ./plugins/engineering-paved-path --dry-run
+   claude plugin tag ./plugins/engineering-paved-path --push
+   ```
+
+   then the same for `research-tools`, `architecture-review`, `sdd-engineering`. Tag only the plugins that changed.
+5. Check that the tag points at the commit that passed: `git rev-parse sdd-engineering--v1.0.0^{commit}`.
+6. Install it in another project and run the smoke test below.
+7. When it has proved itself, move the stable channel.
+
+If a consumer is tagged before its dependency, the range has no tag to resolve to. For a plugin inside this repository the
+installer then takes the current copy instead of failing, which hides the mistake.
+
+## Update
+
+The catalog and the plugin are updated separately:
+
+```bash
+claude plugin marketplace update dev-digest-ai-marketplace
+claude plugin update sdd-engineering@dev-digest-ai-marketplace --scope project
+```
+
+Then `/reload-plugins` or a new session. `claude plugin list` shows the version that is active.
+
+## Channels
+
+Claude Code has no built-in "stable" and "latest". A channel is a marketplace of its own, and the two need different names:
+
+| Channel | Marketplace name | Add it with | Content |
+|---|---|---|---|
+| current | `dev-digest-ai-marketplace` | `Donetello/dev-digest-ai-marketplace` | `main` |
+| stable | `dev-digest-ai-marketplace-stable` | `Donetello/dev-digest-ai-marketplace#stable` | the last verified release of each plugin |
+
+The stable catalog is the `.claude-plugin/marketplace.json` on the branch `stable`. It lists **all four** plugins, because
+a dependency is looked up in the marketplace of the plugin that declares it. Each entry is pinned to a release:
+
+```json
+{
+  "name": "sdd-engineering",
+  "source": {
+    "source": "git-subdir",
+    "url": "Donetello/dev-digest-ai-marketplace",
+    "path": "plugins/sdd-engineering",
+    "ref": "sdd-engineering--v1.0.0",
+    "sha": "<40-character commit SHA of that tag>"
+  }
+}
+```
+
+With both fields set, `sha` decides what is installed and `ref` tells the reader what it is.
+
+**Dependencies are less pinned than they look.** A range such as `^1.0.0` resolves to the highest matching tag, so the
+stable `sdd-engineering` may receive a newer `1.x` of a dependency than the stable entry names. After installing, compare
+the versions in `claude plugin list` with the stable catalog. If a dependency must stay fixed, that has to be solved in the
+range of a new consumer release.
+
+## Go back to a verified version
+
+There is no rollback command. Going back means changing the channel:
+
+```bash
+claude plugin uninstall sdd-engineering@dev-digest-ai-marketplace --scope project --prune -y
+claude plugin marketplace add Donetello/dev-digest-ai-marketplace#stable --scope project
+claude plugin install sdd-engineering@dev-digest-ai-marketplace-stable --scope project
+claude plugin list --json
+```
+
+`--prune` also removes the dependencies that were installed only for this plugin; without it two copies of each stay
+installed. Then `/reload-plugins` or a new session, and run the smoke test.
+
+To return to the current channel, do the same the other way round, after the fixed version is released.
+
+**What happens to your data.** These plugins keep nothing in the plugin data folder. Specs, plans, the retro ledger and
+`INSIGHTS.md` are files in your repository: uninstalling does not touch them, and going back does not undo them. Files
+written by a newer version may use a newer format; the changelog says so when that is the case. Code that the workflow
+changed is restored with git, not with a plugin version.
+
+**A bad release** is repaired by a higher version, not by moving its tag; the stable channel stays on, or returns to, the
+last good release. For a dangerous one follow [SECURITY.md](SECURITY.md#a-dangerous-release).
+
+### Smoke test
+
+In the project where the plugin is installed:
+
+1. `claude plugin list --json` has no `errors` for the four plugins, and the versions are the expected ones.
+2. The agents `sdd-engineering:spec-creator`, `research-tools:researcher` and
+   `architecture-review:architecture-reviewer` are offered.
+3. The smoke cases pass on the same version. The cases load the dependencies from this repository, so they run in a checkout
+   of the release, not against the installed copy:
+
+   ```bash
+   git switch --detach sdd-engineering--v1.0.0
+   claude plugin eval . --eval-dir plugins/sdd-engineering/evals --tag smoke --runs 1 --scaffold --no-publish
+   ```
+4. In the project itself, ask for a spec of a small feature: `sdd-engineering:spec-creator` answers with questions.
+
+### Rehearsal log
+
+Record each rehearsal: date, versions before and after, the commands used, the smoke result, what surprised you.
+
+| Date | From -> to | Smoke test | Notes |
+|---|---|---|---|
+| not rehearsed yet | | | |
+
+## When dependencies do not resolve
+
+| Seen in | Message or type | Meaning |
+|---|---|---|
+| `claude plugin list --json`, `errorDetails[].type` | `dependency-unsatisfied` | the dependency is not installed or is disabled |
+| the same | `dependency-version-unsatisfied` | installed, but outside the range |
+| `claude plugin install` | `has conflicting version requirements` | no version satisfies all ranges |
+| `claude plugin install` | `has no git tag satisfying` | the tag is missing or named differently |
+
+## Repository settings
+
+Set once by the maintainer: a ruleset on `main` that requires a pull request, review from code owners and the validation
+workflow; a ruleset on tags `*--v*` that blocks update and deletion; private vulnerability reporting; Pages with "GitHub
+Actions" as the source.

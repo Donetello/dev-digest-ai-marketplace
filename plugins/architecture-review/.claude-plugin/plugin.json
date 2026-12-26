@@ -1,0 +1,13 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only architecture review of a change against the rules the repository has written down, with evidence, origin and severity for every finding.",
+  "author": { "name": "Donetello", "url": "https://github.com/Donetello" },
+  "homepage": "https://github.com/Donetello/dev-digest-ai-marketplace/tree/main/plugins/architecture-review",
+  "repository": "https://github.com/Donetello/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": ["architecture", "code-review", "agent", "read-only"],
+  "dependencies": [
+    { "name": "engineering-paved-path", "version": "^1.0.0" }
+  ]
+}

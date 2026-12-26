@@ -1,0 +1,10 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Engineering skills for TypeScript repositories: layered backends, React and Next.js, Fastify, Drizzle, PostgreSQL, Zod, tests, security and diagrams. Loaded on demand by planning, implementing and reviewing agents, or by you.",
+  "author": { "name": "Donetello", "url": "https://github.com/Donetello" },
+  "homepage": "https://github.com/Donetello/dev-digest-ai-marketplace/tree/main/plugins/engineering-paved-path",
+  "repository": "https://github.com/Donetello/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": ["skills", "typescript", "architecture", "react", "nextjs", "fastify", "drizzle", "postgresql", "zod", "testing", "security"]
+}
