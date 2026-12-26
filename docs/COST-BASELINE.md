@@ -2,8 +2,8 @@
 
 What one short run of the SDD workflow costs, one optimisation, and whether quality survived it.
 
-> **Status:** the baseline is measured, the optimisation is not made yet. One grader has to be repaired before the two can be
-> compared, see [Pass rate](#pass-rate). A number appears here only together with the run it comes from.
+> **Status:** the baseline is measured, the optimisation is not made yet. A number appears here only together with the run it
+> comes from.
 
 ## Scenario
 
@@ -61,66 +61,79 @@ runs. If the difference is within the spread, the result is "no measurable diffe
 
 | Field | Value |
 |---|---|
-| Plugin and commit SHA | `sdd-engineering` 1.0.0 (untagged), `84f20a6773ac7ff1d46de1af09aadc8d967069ac` |
+| Plugin and commit SHA | `sdd-engineering` 1.0.0 (untagged), `58d93b1b9730dd030676063d450d21c6b55a9cc0` |
 | Models | main session and SDD agents `claude-opus-5-6`, `researcher` `claude-sonnet-5-6`, judge `claude-haiku-5-5` |
 | Claude Code version | 2.1.358, Windows 11 |
-| Date, cases x runs | 2026-12-26, 2 x 5, two at a time |
-| Raw numbers | [cost/baseline-old-grader.json](cost/baseline-old-grader.json) |
+| Date, cases x runs | 2026-12-26, 2 x 5, two at a time, cold cache |
+| Raw numbers | [cost/baseline.json](cost/baseline.json) |
 
 | Metric, one workflow | Median | Min - max |
 |---|---|---|
-| Input tokens | 36 | 34 - 38 |
-| Output tokens | 24 717 | 24 588 - 27 907 |
-| Cache write tokens | 80 112 | 76 280 - 119 956 |
-| Cache read tokens | 298 794 | 256 426 - 331 155 |
-| API calls | 18 | 16 - 18 |
-| Tool calls | 30 | 28 - 38 |
-| Cost per run, USD | 1.025 | 1.016 - 1.272 |
-| Latency, s (both steps added) | 218 | 202 - 237 |
+| Input tokens | 36 | 36 - 38 |
+| Output tokens | 23 850 | 22 544 - 25 000 |
+| Cache write tokens | 81 091 | 77 838 - 114 941 |
+| Cache read tokens | 296 689 | 274 165 - 299 671 |
+| API calls | 17 | 17 - 18 |
+| Tool calls | 32 | 31 - 36 |
+| Cost per run, USD | 1.022 | 0.981 - 1.164 |
+| Latency, s (both steps added) | 212 | 202 - 223 |
 
 | Step | Median cost, USD | Min - max | Median latency, s | Passed |
 |---|---|---|---|---|
-| request to spec | 0.636 | 0.614 - 0.830 | 143 | 3 of 5 |
-| approved spec to plan | 0.389 | 0.384 - 0.441 | 76 | 5 of 5 |
+| request to spec | 0.651 | 0.584 - 0.741 | 143 | 5 of 5 |
+| approved spec to plan | 0.398 | 0.371 - 0.423 | 72 | 5 of 5 |
 
-**Cost per successful workflow: $1.792** ($5.377 for five runs, three of them successful). Infrastructure failures: none.
+Pass rate: 5 of 5. Critical errors: none. Infrastructure failures: none.
+**Cost per successful workflow: $1.046** ($5.232 / 5).
 
-The first run is the most expensive one in both steps: runs share the cached start of an agent's prompt, which lives for five
-minutes, and the first one has to write it (10 400 tokens for the planner, 16 900 for `spec-creator`).
+The first run is the most expensive one: runs share the cached start of an agent's prompt, which lives for five minutes, and
+the first one has to write it (10 400 tokens for the planner, 16 900 for `spec-creator`). The other four lie between $0.98
+and $1.07.
 
-### Pass rate
+### The first attempt
 
-As measured: 3 of 5. Both failures are the `llm` grader `what-not-how`, which rejected two specs with three votes each. Read
-by a person, both specs hold only observable behaviour. They name `src/server.js` and `src/orders.js` as facts about the
-product, which the criterion allows and which the three accepted specs do as well. So this is noise of the grader on a long
-text, not a defect of `spec-creator`. Critical errors found: none.
+The same set was measured 16 minutes earlier on `84f20a6`, with identical prompts
+([cost/baseline-old-grader.json](cost/baseline-old-grader.json)): median $1.025 and 218 s, so the measurement repeats. It is
+not the baseline, because only 3 of 5 passed and the grader `what-not-how` was at fault: it rejected two specs that only
+named existing files as facts about the product. The grader was repaired in `58d93b1` and checked on saved specs, three times
+each: it accepts the five real ones (15 of 15; the old wording 9 of 15) and rejects two with a planted function or library (6
+of 6).
 
-The result is not corrected by hand. Until the grader is repaired, pass rate and cost per successful workflow say more about
-the judge than about the workflow, and cannot decide on an optimisation. Cost, latency and tokens do not depend on it.
+### Where the money goes
+
+Mean of the five runs, USD, from the transcripts; `researcher` ($0.04) is left out:
+
+| Part | Output | Cache write | Cache read |
+|---|---|---|---|
+| spec: `spec-creator` | 0.215 | 0.181 | 0.027 |
+| spec: main session | 0.039 | 0.145 | 0.008 |
+| plan: `implementation-planner` | 0.134 | 0.083 | 0.011 |
+| plan: main session | 0.034 | 0.125 | 0.008 |
 
 ## Optimisation
 
-**What the pilot run shows** (one run, 2026-12-26, before the baseline; it says where to look, not what is saved): $1.16 for
-both steps, 17 API calls. The first call of `spec-creator` carries 22 400 tokens, about 8 000 of them its own prompt. After
-writing the spec it reads the whole file again: 7 300 more tokens to cache and one more call.
+**First idea, dropped:** move templates and details out of the agent prompts, or remove what they say twice. A prompt is cheap
+here: 2 500 tokens less in `spec-creator` save about 1% of a workflow, far below the spread, and both steps need the template
+anyway.
 
-**Candidate:** move the spec, plan and report templates and the rarely needed details out of the agent prompts into
-references that are read when needed. The rules stay in the prompt.
+**Candidate:** do not read a finished document again. In every run `spec-creator` reads the whole spec it has just written, and
+then the main session reads the same spec, and later the plan, although it only has to pass on the agent's summary. The
+calls right after these reads write up to $0.12 per workflow to the cache, 12%.
 
-**Why it may work:** an agent carries its prompt through every step, also through steps that do not need the template.
-**Why it may not:** the file is read anyway in every run that writes, and reading it costs a step. Both steps of this scenario
-write, so the alternative is to remove what the prompt says twice, or the second reading of the finished file.
+**Why it may work:** the text is already in the context of the agent that wrote it, and the owner reads the file, not the main
+session. **Why it may not:** the second look may be what catches mistakes, so the quality gate decides; and part of the $0.12
+is other text that is written to the cache in any case.
 
 **Change (commit, files):** not made yet.
 
 | Metric (median) | Before | After | Difference | Spread of the baseline |
 |---|---|---|---|---|
-| Cost per run, USD | 1.025 | not measured yet | | 1.016 - 1.272 |
-| Latency, s | 218 | not measured yet | | 202 - 237 |
-| Input + cache tokens | 378 942 | not measured yet | | 343 839 - 437 166 |
-| API calls | 18 | not measured yet | | 16 - 18 |
-| Pass rate | 3 of 5 (grader noise) | not measured yet | | |
+| Cost per run, USD | 1.022 | not measured yet | | 0.981 - 1.164 |
+| Latency, s | 212 | not measured yet | | 202 - 223 |
+| Input + cache tokens | 380 566 | not measured yet | | 374 563 - 389 144 |
+| API calls | 17 | not measured yet | | 17 - 18 |
+| Pass rate | 5 of 5 | not measured yet | | |
 | Critical errors | 0 | not measured yet | | |
-| **Cost per successful workflow** | $1.792 (grader noise) | not measured yet | | |
+| **Cost per successful workflow** | $1.046 | not measured yet | | |
 
 **Decision:** open.
