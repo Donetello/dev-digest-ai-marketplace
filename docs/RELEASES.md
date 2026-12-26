@@ -170,6 +170,17 @@ What the rehearsal showed:
 
 ## Repository settings
 
-Set once by the maintainer: a ruleset on `main` that requires a pull request, review from code owners and the validation
-workflow; a ruleset on tags `*--v*` that blocks update and deletion; private vulnerability reporting; Pages with "GitHub
-Actions" as the source.
+Set on 2026-12-26. Nobody can bypass the rulesets, the maintainer included.
+
+| Where | Rule |
+|---|---|
+| tags `*--v*` | no update, no deletion; new tags can be created |
+| `main` | changes only through a pull request with green `plugins` and `site` (the jobs of `validate`); no force push, no deletion |
+| `stable` | no force push, no deletion; a direct push of a new commit is allowed, that is how the channel moves |
+| Security | private vulnerability reporting is on |
+| Pages | the source is "GitHub Actions" |
+
+An approval is not required: the repository has one maintainer, and GitHub does not let the author approve their own pull
+request. With a second maintainer, turn on one approval and the review from code owners in the ruleset of `main`.
+
+Look at the rules: `gh api repos/Donetello/dev-digest-ai-marketplace/rulesets`.
