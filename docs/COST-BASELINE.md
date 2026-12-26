@@ -2,8 +2,8 @@
 
 What one short run of the SDD workflow costs, one optimisation, and whether quality survived it.
 
-> **Status:** the baseline is measured, the optimisation is not made yet. A number appears here only together with the run it
-> comes from.
+> **Result:** one optimisation was measured. It made no measurable difference: the median cost is 5% lower, which is within the
+> spread of the baseline. A number appears here only together with the run it comes from.
 
 ## Scenario
 
@@ -124,16 +124,37 @@ calls right after these reads write up to $0.12 per workflow to the cache, 12%.
 session. **Why it may not:** the second look may be what catches mistakes, so the quality gate decides; and part of the $0.12
 is other text that is written to the cache in any case.
 
-**Change (commit, files):** not made yet.
+**Change:** `defa42dd522b6b17130ddbd1541c6aee02db45f2`, `agents/spec-creator.md` and `agents/implementation-planner.md`. The
+self-check works on the text in the context, with `grep` for what is counted. The agent's last message asks the main session
+to pass on the summary and not to open the file. Measured on 2026-12-26 with the same models, cases, runs, concurrency and
+Claude Code version, cold cache. Raw numbers: [cost/after-no-rereading.json](cost/after-no-rereading.json).
 
-| Metric (median) | Before | After | Difference | Spread of the baseline |
-|---|---|---|---|---|
-| Cost per run, USD | 1.022 | not measured yet | | 0.981 - 1.164 |
-| Latency, s | 212 | not measured yet | | 202 - 223 |
-| Input + cache tokens | 380 566 | not measured yet | | 374 563 - 389 144 |
-| API calls | 17 | not measured yet | | 17 - 18 |
-| Pass rate | 5 of 5 | not measured yet | | |
-| Critical errors | 0 | not measured yet | | |
-| **Cost per successful workflow** | $1.046 | not measured yet | | |
+| Metric (median) | Before | After | Difference | Before, min - max | After, min - max |
+|---|---|---|---|---|---|
+| Cost per run, USD | 1.022 | 0.971 | -0.051 (-5%) | 0.981 - 1.164 | 0.911 - 1.130 |
+| Latency, s | 212 | 209 | -3 (-1%) | 202 - 223 | 203 - 215 |
+| Input + cache tokens | 380 566 | 359 396 | -21 170 (-6%) | 374 563 - 389 144 | 349 375 - 364 692 |
+| Output tokens | 23 850 | 23 712 | -138 (-1%) | 22 544 - 25 000 | 22 819 - 24 951 |
+| API calls | 17 | 16 | -1 | 17 - 18 | 16 - 17 |
+| Tool calls | 32 | 29 | -3 | 31 - 36 | 26 - 29 |
+| Pass rate | 5 of 5 | 5 of 5 | none | | |
+| Critical errors | 0 | 0 | none | | |
+| **Cost per successful workflow** | $1.046 | $0.992 | -$0.054 (-5%) | | |
 
-**Decision:** open.
+**Decision: not accepted as a saving - no measurable difference.** The rule above asks for more than the spread of the
+baseline, $0.18 and 21 s; the difference is $0.05 and 3 s. A permutation test on the cost of the ten runs says the same (p = 0.30).
+
+**What the transcripts show:**
+
+- `spec-creator` followed the change in 5 of 5 runs. Its cache writes fell from $0.150 - $0.174 to $0.113 - $0.139 in runs 2 to 5,
+  about $0.04 per spec. This part of the effect is real, but small next to the variation of a whole workflow.
+- The main session still opened the file in 7 of 10 runs: always for the spec, twice for the plan. In three of the five spec
+  runs the agent left the request out of its message; in the other runs the main session mostly checked anyway. Where it did
+  not, a plan step cost about $0.03 less.
+- `implementation-planner` had not re-read its plan before the change either.
+- No re-read led to a correction, in any of the twenty runs before and after.
+
+**Quality:** all graders passed, the negative case `unrelated-request-stays-out` passed once on the changed plugin, and in
+all ten specs every ID is defined, traced and has its `Verify:` line. Claude also read the requirements of the five new
+specs and the three plans nobody opened again, and found no critical error. The cases `*-asks-before-writing`, `run-plan-without-tests`
+and `verifier-rejects-false-tick` were not repeated.

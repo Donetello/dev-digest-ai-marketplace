@@ -1,0 +1,209 @@
+{
+  "startedAt": "2026-12-26T08:42:41.538Z",
+  "claudeVersion": "2.1.358",
+  "plugins": [
+    {
+      "name": "sdd-engineering",
+      "version": "1.0.0"
+    },
+    {
+      "name": "engineering-paved-path",
+      "version": "1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "1.0.0"
+    }
+  ],
+  "runs": [
+    {
+      "case": "plan-from-approved-spec",
+      "run": 1,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 12,
+      "output": 8210,
+      "cacheWrite": 34276,
+      "cacheRead": 73346,
+      "apiCalls": 6,
+      "toolCalls": 9,
+      "costUsd": 0.3843442,
+      "seconds": 73,
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "case": "plan-from-approved-spec",
+      "run": 2,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 12,
+      "output": 7747,
+      "cacheWrite": 33911,
+      "cacheRead": 73523,
+      "apiCalls": 6,
+      "toolCalls": 9,
+      "costUsd": 0.37323759999999995,
+      "seconds": 67,
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "case": "plan-from-approved-spec",
+      "run": 3,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 12,
+      "output": 8216,
+      "cacheWrite": 23931,
+      "cacheRead": 83841,
+      "apiCalls": 6,
+      "toolCalls": 10,
+      "costUsd": 0.33491319999999997,
+      "seconds": 73,
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "case": "plan-from-approved-spec",
+      "run": 4,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 14,
+      "output": 8392,
+      "cacheWrite": 28022,
+      "cacheRead": 102073,
+      "apiCalls": 7,
+      "toolCalls": 13,
+      "costUsd": 0.3758776,
+      "seconds": 71,
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "case": "plan-from-approved-spec",
+      "run": 5,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 14,
+      "output": 8468,
+      "cacheWrite": 28080,
+      "cacheRead": 102130,
+      "apiCalls": 7,
+      "toolCalls": 12,
+      "costUsd": 0.37667599999999996,
+      "seconds": 74,
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "case": "spec-without-implementation-details",
+      "run": 1,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 22,
+      "output": 16741,
+      "cacheWrite": 75135,
+      "cacheRead": 180448,
+      "apiCalls": 10,
+      "toolCalls": 18,
+      "costUsd": 0.7460018,
+      "seconds": 142,
+      "models": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ]
+    },
+    {
+      "case": "spec-without-implementation-details",
+      "run": 2,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 22,
+      "output": 15360,
+      "cacheWrite": 47273,
+      "cacheRead": 196989,
+      "apiCalls": 10,
+      "toolCalls": 17,
+      "costUsd": 0.6043751999999999,
+      "seconds": 140,
+      "models": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ]
+    },
+    {
+      "case": "spec-without-implementation-details",
+      "run": 3,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 22,
+      "output": 14603,
+      "cacheWrite": 44905,
+      "cacheRead": 196664,
+      "apiCalls": 10,
+      "toolCalls": 19,
+      "costUsd": 0.5763925000000001,
+      "seconds": 130,
+      "models": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ]
+    },
+    {
+      "case": "spec-without-implementation-details",
+      "run": 4,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 20,
+      "output": 15800,
+      "cacheWrite": 42495,
+      "cacheRead": 186772,
+      "apiCalls": 10,
+      "toolCalls": 16,
+      "costUsd": 0.5934777,
+      "seconds": 142,
+      "models": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ]
+    },
+    {
+      "case": "spec-without-implementation-details",
+      "run": 5,
+      "passed": true,
+      "error": null,
+      "failed": [],
+      "input": 20,
+      "output": 15244,
+      "cacheWrite": 45114,
+      "cacheRead": 189334,
+      "apiCalls": 9,
+      "toolCalls": 17,
+      "costUsd": 0.5939864,
+      "seconds": 135,
+      "models": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ]
+    }
+  ]
+}
