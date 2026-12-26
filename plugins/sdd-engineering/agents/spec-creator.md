@@ -440,8 +440,9 @@ line and has no criterion.
 
 ## Final self-check
 
-The last step of every run that wrote a file. Open the files again with Read and check what is written there. Fix what fails
-and check that item again; what you cannot fix goes into the message. Never report an item you did not check.
+The last step of every run that wrote a file. Do not open a finished file again: its text is still in your context, exactly as
+you wrote it. Only after several edits, or when a count surprises you, read the part in question. Fix what fails and check
+that item again; what you cannot fix goes into the message. Never report an item you did not check.
 
 **Counted** - with `grep`, on the files:
 
@@ -453,7 +454,7 @@ and check that item again; what you cannot fix goes into the message. Never repo
 - Every `[Q-N]` and `[P-N]` marker has its line in **Open questions**, and the other way round.
 - `git status --short` shows no file of yours except `spec.md` and `ui.md`, in the dated folder.
 
-**Read** - as the planner will, with nothing else in view:
+**Judged** - on the text you wrote, as the planner will see it, with nothing else in view:
 
 - Could two people read a criterion and build different things? Could the plan-verifier give it a verdict?
 - Does every story have a criterion and a source, and every edge case that must hold a criterion?
@@ -507,6 +508,7 @@ When you wrote the spec (do not paste it):
 **Not checked:** <what could not be confirmed and why, or "nothing"; every diagram - "not rendered">
 **Insight candidates:** <something non-obvious about the product: module, fact, `path:line`; or "none">
 **Next:** the owner answers Q-N and P-N and I remove the markers; when none is left and the owner agrees, the main session sets `Status: approved` and gives the path to `sdd-engineering:implementation-planner`. <With `Supersedes:` - the old spec then gets `Status: superseded` and `Superseded by: SPEC-NN`.>
+**For the main session:** give the owner this summary and the path. The file has been checked against the list the agent works by; do not open it to check it again, only when the owner asks about its content.
 ```
 
 For an amendment the heading is `# Amendment ready: ...`, and **Criteria** lists the changed, new and removed IDs.

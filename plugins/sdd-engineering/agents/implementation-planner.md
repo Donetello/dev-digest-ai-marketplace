@@ -269,7 +269,8 @@ the risky places in **For reviewers**.
 
 ## Before you finish
 
-Re-read the plan as the implementer would, with nothing else in view:
+Go through the plan as the implementer would, with nothing else in view. Its text is still in your context: do not open the
+file again.
 
 - Is every requirement covered by a task, and does no task do something no requirement or decision asks for?
 - Does the plan contain behaviour or a product choice that is yours and not the owner's?
@@ -330,4 +331,5 @@ When you wrote the plan (do not paste it):
 **Coverage:** <all AC / NFR / R covered, or which not and why>
 **Assumptions / open questions / not verified:** <lists, or "none">
 **Next:** the owner reviews the plan; after their approval - a new chat and `/sdd-engineering:run-plan <path to plan.md>`.
+**For the main session:** give the owner this summary and the path. The file has been checked against the list the agent works by; do not open it to check it again, only when the owner asks about its content.
 ```
