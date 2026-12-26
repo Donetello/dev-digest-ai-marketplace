@@ -114,6 +114,7 @@ last good release. For a dangerous one follow [SECURITY.md](SECURITY.md#a-danger
 In the project where the plugin is installed:
 
 1. `claude plugin list --json` has no `errors` for the four plugins, and the versions are the expected ones.
+   A dependency resolved from a tag is listed with a suffix, for example `1.0.0-c8ad6583e1f8`; compare the part before it.
 2. The agents `sdd-engineering:spec-creator`, `research-tools:researcher` and
    `architecture-review:architecture-reviewer` are offered.
 3. The smoke cases pass on the same version. The cases load the dependencies from this repository, so they run in a checkout

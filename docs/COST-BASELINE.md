@@ -64,7 +64,7 @@ content of each commit is the one that was measured.
 
 | Field | Value |
 |---|---|
-| Plugin and commit SHA | `sdd-engineering` 1.0.0 (untagged), `f12615c8c55bd5126998e35b33de2ebf2957a2c8` |
+| Plugin and commit SHA | `sdd-engineering`, a commit before the release of 1.0.0, `f12615c8c55bd5126998e35b33de2ebf2957a2c8` |
 | Models | main session and SDD agents `claude-opus-5-6`, `researcher` `claude-sonnet-5-6`, judge `claude-haiku-5-5` |
 | Claude Code version | 2.1.358, Windows 11 |
 | Date, cases x runs | 2026-12-26, 2 x 5, two at a time, cold cache |

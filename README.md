@@ -3,15 +3,12 @@
 A Claude Code plugin marketplace: a Spec-Driven Development workflow and the skills and agents it stands on, extracted
 from the DevDigest project so that any repository can install them.
 
-> **Status:** in preparation. Version 1.0.0 of the plugins is not released yet; until it is tagged, install from a local
-> checkout (see [Try it from a checkout](#try-it-from-a-checkout)).
-
 ## Plugins
 
 | Plugin | What you get | Depends on |
 |---|---|---|
 | [sdd-engineering](plugins/sdd-engineering/README.md) | spec -> plan -> implementation -> review gate, plus a retro and an insights journal | the three below |
-| [engineering-paved-path](plugins/engineering-paved-path/README.md) | engineering skills: React, Next.js, Fastify, architecture, Drizzle, PostgreSQL, Zod, TypeScript, testing, security, Mermaid | - |
+| [engineering-paved-path](plugins/engineering-paved-path/README.md) | engineering skills: React, structure of React and Next.js code, Fastify, architecture, Drizzle, PostgreSQL, Zod, TypeScript, testing, security, Mermaid | - |
 | [research-tools](plugins/research-tools/README.md) | `researcher`, a read-only research agent that answers with evidence | - |
 | [architecture-review](plugins/architecture-review/README.md) | `architecture-reviewer`, an independent review of boundaries and placement | engineering-paved-path |
 
@@ -42,8 +39,7 @@ Updating, the stable channel and going back to an earlier version: [docs/RELEASE
 ## Catalog
 
 Search plugins and skills, read them and copy the install command:
-<https://donetello.github.io/dev-digest-ai-marketplace/> (online once the repository is published). To run it from a
-checkout, see [CONTRIBUTING.md](CONTRIBUTING.md#the-catalog-site).
+<https://donetello.github.io/dev-digest-ai-marketplace/>. To run it from a checkout, see [CONTRIBUTING.md](CONTRIBUTING.md#the-catalog-site).
 
 ## Try it from a checkout
 
