@@ -59,9 +59,12 @@ runs. If the difference is within the spread, the result is "no measurable diffe
 
 ## Baseline
 
+The author's email was replaced in all commits before the first push. The SHAs in this file are the ones after that; the
+content of each commit is the one that was measured.
+
 | Field | Value |
 |---|---|
-| Plugin and commit SHA | `sdd-engineering` 1.0.0 (untagged), `58d93b1b9730dd030676063d450d21c6b55a9cc0` |
+| Plugin and commit SHA | `sdd-engineering` 1.0.0 (untagged), `f12615c8c55bd5126998e35b33de2ebf2957a2c8` |
 | Models | main session and SDD agents `claude-opus-5-6`, `researcher` `claude-sonnet-5-6`, judge `claude-haiku-5-5` |
 | Claude Code version | 2.1.358, Windows 11 |
 | Date, cases x runs | 2026-12-26, 2 x 5, two at a time, cold cache |
@@ -92,10 +95,10 @@ and $1.07.
 
 ### The first attempt
 
-The same set was measured 16 minutes earlier on `84f20a6`, with identical prompts
+The same set was measured 16 minutes earlier on `3ae29e1`, with identical prompts
 ([cost/baseline-old-grader.json](cost/baseline-old-grader.json)): median $1.025 and 218 s, so the measurement repeats. It is
 not the baseline, because only 3 of 5 passed and the grader `what-not-how` was at fault: it rejected two specs that only
-named existing files as facts about the product. The grader was repaired in `58d93b1` and checked on saved specs, three times
+named existing files as facts about the product. The grader was repaired in `f12615c` and checked on saved specs, three times
 each: it accepts the five real ones (15 of 15; the old wording 9 of 15) and rejects two with a planted function or library (6
 of 6).
 
@@ -124,7 +127,7 @@ calls right after these reads write up to $0.12 per workflow to the cache, 12%.
 session. **Why it may not:** the second look may be what catches mistakes, so the quality gate decides; and part of the $0.12
 is other text that is written to the cache in any case.
 
-**Change:** `defa42dd522b6b17130ddbd1541c6aee02db45f2`, `agents/spec-creator.md` and `agents/implementation-planner.md`. The
+**Change:** `8d8c943dd21ccc5096fbfbb2855a82c428d2dc4e`, `agents/spec-creator.md` and `agents/implementation-planner.md`. The
 self-check works on the text in the context, with `grep` for what is counted. The agent's last message asks the main session
 to pass on the summary and not to open the file. Measured on 2026-12-26 with the same models, cases, runs, concurrency and
 Claude Code version, cold cache. Raw numbers: [cost/after-no-rereading.json](cost/after-no-rereading.json).
