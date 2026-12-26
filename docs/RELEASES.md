@@ -148,7 +148,15 @@ Record each rehearsal: date, versions before and after, the commands used, the s
 
 | Date | From -> to | Smoke test | Notes |
 |---|---|---|---|
-| not rehearsed yet | | | |
+| 2026-12-26 | sdd-engineering 1.0.0 -> 1.1.0, current channel | seven evals once and the new one twice on 1.1.0 before the release, all passed | "Update" commands, in a worktree of another repository. The three dependencies stayed at 1.0.0; settings, specs and code of the project unchanged. A spec request with a requirement nobody can check yet gave `Unfinished: US-3 ...` and no offer to approve |
+| 2026-12-26 | sdd-engineering 1.1.0 -> 1.0.0, `stable` at `3be7d80` | 2 of 2 on the tag `sdd-engineering--v1.0.0`, $0.28 | "Go back" commands, same project. No errors; all installed files equal the 1.0.0 tags; the agents are offered; specs and code unchanged. Step 4 of the smoke test was not repeated: 1.0.0 had written a spec, a plan and the code of a feature there the same day |
+
+What the rehearsal showed:
+
+- `marketplace add` leaves the current channel in `extraKnownMarketplaces` of `.claude/settings.json`. It does no harm: only
+  the plugins of the stable channel are enabled.
+- A spec written by 1.1.0 keeps its `Unfinished:` line, which 1.0.0 does not know. Such a spec is still `Status: draft`, and
+  1.0.0 plans only from an approved one.
 
 ## When dependencies do not resolve
 
