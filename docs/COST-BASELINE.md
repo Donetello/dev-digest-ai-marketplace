@@ -21,7 +21,8 @@ prompts.
 
 ## Protocol
 
-1. Commit the plugin. Record the SHA; no local changes.
+1. Commit the plugin. Record the SHA; no local changes. Wait five minutes after any other run of these agents, so that every
+   set starts with a cold cache.
 2. Run from the root of the repository, always with the same models, runs and concurrency:
 
    ```bash
@@ -64,7 +65,7 @@ runs. If the difference is within the spread, the result is "no measurable diffe
 | Models | main session and SDD agents `claude-opus-5-6`, `researcher` `claude-sonnet-5-6`, judge `claude-haiku-5-5` |
 | Claude Code version | 2.1.358, Windows 11 |
 | Date, cases x runs | 2026-12-26, 2 x 5, two at a time |
-| Raw numbers | [cost/baseline.json](cost/baseline.json) |
+| Raw numbers | [cost/baseline-old-grader.json](cost/baseline-old-grader.json) |
 
 | Metric, one workflow | Median | Min - max |
 |---|---|---|
@@ -84,9 +85,8 @@ runs. If the difference is within the spread, the result is "no measurable diffe
 
 **Cost per successful workflow: $1.792** ($5.377 for five runs, three of them successful). Infrastructure failures: none.
 
-The first run is the most expensive one in both steps. The first runs write more to the cache, probably because later runs
-reuse a prefix that the earlier ones stored. Compare medians, and start the second measurement with a cold cache too: more
-than an hour after the last run.
+The first run is the most expensive one in both steps: runs share the cached start of an agent's prompt, which lives for five
+minutes, and the first one has to write it (10 400 tokens for the planner, 16 900 for `spec-creator`).
 
 ### Pass rate
 
