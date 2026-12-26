@@ -1,0 +1,11 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check-plugins.mjs",
+    "test": "node --test \"scripts/**/*.test.mjs\" \"plugins/**/*.test.mjs\"",
+    "build:index": "node scripts/build-index.mjs"
+  }
+}

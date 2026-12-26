@@ -35,8 +35,9 @@ Never use `--force`, never move one.
 
    then the same for `research-tools`, `architecture-review`, `sdd-engineering`. Tag only the plugins that changed.
 5. Check that the tag points at the commit that passed: `git rev-parse sdd-engineering--v1.0.0^{commit}`.
-6. Install it in another project and run the smoke test below.
-7. When it has proved itself, move the stable channel.
+6. Publish the catalog again, so that it shows the version as released: `gh workflow run pages.yml`.
+7. Install it in another project and run the smoke test below.
+8. When it has proved itself, move the stable channel.
 
 If a consumer is tagged before its dependency, the range has no tag to resolve to. For a plugin inside this repository the
 installer then takes the current copy instead of failing, which hides the mistake.

@@ -18,14 +18,16 @@ cd site && npm ci && npm run build && npm run preview
 ```
 
 Generated files are not committed. The pull request workflow builds index and site; `pages.yml` builds them again after a
-merge to `main` and publishes.
+merge to `main` and publishes. Pushing a release tag does not start it: run it by hand after a release, otherwise the site
+keeps saying "not released".
 
 The build **fails** when: a marketplace entry has no manifest; the names differ; README, CHANGELOG or COMPATIBILITY is
-missing; frontmatter has no `name` or `description`; two artifacts get the same ID; a dependency is not in the catalog. It
+missing; the changelog has no section for the current version; frontmatter has no `name` or `description`; two artifacts get
+the same ID; a dependency is not in the catalog; the manifests do not name one common `repository`. It
 never writes a partial index. The same input gives the same output, except `generatedAt` and `commit`.
 
 Sources: `.claude-plugin/marketplace.json`; per plugin `plugin.json`, the three documents, the frontmatter and text of
-`skills/*/SKILL.md` and `agents/*.md`; git tags `<plugin>--v*` for release dates.
+`skills/*/SKILL.md` and `agents/*.md`; the git tags `<plugin>--v*`, which say what is released. Dates come from the changelog.
 
 ## Data
 
@@ -96,7 +98,7 @@ Newest first; an entry per `## [X.Y.Z] - <date or Unreleased>` section of each c
 
 ### `stats.json`
 
-Counts of the catalog content, not of usage: `{ "plugins": 0, "skills": 0, "agents": 0, "releases": 0 }`
+Counts of the catalog content, not of usage; `releases` counts the tagged versions: `{ "plugins": 0, "skills": 0, "agents": 0, "releases": 0 }`
 
 ### `bodies/`
 
@@ -111,7 +113,7 @@ Hash routing, because Pages has no rewrite rules.
 |---|---|
 | `#/` | what this is, the counts, all plugins as cards (name, version, description, numbers of skills and agents) |
 | `#/search?q=<text>` | results over plugins and artifacts; the query is in the URL |
-| `#/plugin/<name>` | plugin page |
+| `#/plugin/<name>` | plugin page; `?doc=changelog` or `?doc=compatibility` shows that document instead of the README |
 | `#/artifact/<id>` | one skill or agent: description, plugin, full name, model and tools, text |
 | `#/whats-new` | `releases.json` |
 | `#/getting-started` | add the marketplace, install, check, update, go back to stable |
@@ -148,7 +150,8 @@ Version and dependencies come from `index.json` and nowhere else.
 Everything from the repository is treated as untrusted. Markdown goes through `marked` and the result **always** through
 DOMPurify before it reaches the page, in one component that is the only user of `dangerouslySetInnerHTML`. No `iframe`,
 `style`, `form` or event handlers survive; links allow only `https:`, `mailto:` and `#`; external links get
-`rel="noopener noreferrer"`. A test feeds it `<img src=x onerror=...>`, a `javascript:` link and a `<script>`.
+`rel="noopener noreferrer"`. Images become links, because loading them would
+be a request to another server. A test feeds it `<img src=x onerror=...>`, a `javascript:` link and a `<script>`.
 Descriptions and names are rendered as text.
 
 ## Quality
@@ -157,7 +160,7 @@ Descriptions and names are rendered as text.
 - Keyboard works everywhere, focus is visible, contrast is at least 4.5:1, changes of results and "Copied" are announced,
   the page works at 320 px width.
 - Light and dark follow the system.
-- No request leaves the site's own origin.
+- No request leaves the site's own origin; a Content-Security-Policy in the built page enforces it.
 
 ## Done when
 

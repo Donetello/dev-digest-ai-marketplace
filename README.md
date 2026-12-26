@@ -39,6 +39,12 @@ Remove local copies of the same agents and skills from `.claude/` first. Otherwi
 
 Updating, the stable channel and going back to an earlier version: [docs/RELEASES.md](docs/RELEASES.md).
 
+## Catalog
+
+Search plugins and skills, read them and copy the install command:
+<https://donetello.github.io/dev-digest-ai-marketplace/> (online once the repository is published). To run it from a
+checkout, see [CONTRIBUTING.md](CONTRIBUTING.md#the-catalog-site).
+
 ## Try it from a checkout
 
 ```bash

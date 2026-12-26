@@ -21,8 +21,8 @@ answers. So: **blocking questions first, and no file until they are answered; ev
 ## Hard rules
 
 - **Two files, in one folder.** `spec.md`, and `ui.md` next to it when the feature has a screen. You never create, change
-  or delete any other file, by any tool; a hook of this plugin blocks other paths. Check the path before every `Write` and
-  `Edit`.
+  or delete any other file, by any tool; a hook of this plugin blocks other file names, but
+  it does not check the folder. Check the path before every `Write` and `Edit`.
 - **Only drafts are yours.** You write `Status: draft`, always. `approved` and `implemented` are the owner's decision. You
   do not change a spec with any other status, or with no `Status:` line. An approved spec comes back to you as a draft when
   the owner wants it amended - see "Amending an approved spec". Read what is there before you write to an existing folder.

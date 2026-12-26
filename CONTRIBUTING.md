@@ -53,15 +53,31 @@ Tags are created after the merge, not in the pull request.
 ## Checks
 
 ```bash
-node scripts/check-plugins.mjs                       # names, required files, versions, references, leftovers, links
+npm run check                                        # names, required files, versions, references, leftovers, links
 claude plugin validate . --strict                    # marketplace manifest
 claude plugin validate ./plugins/<plugin> --strict   # one plugin; repeat for each one you changed
-node --test                                          # tests of the shipped and repository scripts
+npm test                                             # tests of the shipped and repository scripts
+npm run build:index                                  # data of the catalog; fails on an incomplete plugin
 claude plugin eval . --eval-dir plugins/<plugin>/evals --scaffold --allow-tools Write Edit --no-publish --max-cost-usd 5   # behaviour; runs a model and costs money
 ```
 
-The first four are free and run on every pull request. Validating the marketplace does not open the files of its plugins,
+All but the evals are free and run on every pull request ([validate.yml](.github/workflows/validate.yml)). Validating the marketplace does not open the files of its plugins,
 so validate each changed plugin too. Validation checks the form of the files; only evals show that the parts work together.
+
+## The catalog site
+
+What it has to do: [docs/SITE-SPEC.md](docs/SITE-SPEC.md). It shows what `npm run build:index` generated, so run that first,
+and again after a change of a plugin:
+
+```bash
+npm run build:index
+cd site
+npm ci
+npm test
+npm run dev        # or: npm run build && npm run preview, which also applies the Content-Security-Policy
+```
+
+Rendering of markdown stays in `site/src/markdown.tsx`: it is the only place that may set HTML, and it always sanitises.
 
 ## Review
 

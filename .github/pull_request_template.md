@@ -9,9 +9,9 @@
 
 ## Checklist
 
-- [ ] `node scripts/check-plugins.mjs` passes
+- [ ] `npm run check` and `npm run build:index` pass
 - [ ] `claude plugin validate . --strict` and `claude plugin validate ./plugins/<plugin> --strict` pass
-- [ ] `node --test` passes for every script I changed
+- [ ] `npm test` passes for every script I changed
 - [ ] Changed behaviour has an eval case, and the evals were run (command in CONTRIBUTING.md) (paste the scores), or the reason it was not
 - [ ] `version` in `plugin.json` and `CHANGELOG.md` agree; README and COMPATIBILITY are still true
 - [ ] New tools, hooks, scripts, network access or dependencies are named under "Permissions and side effects"
