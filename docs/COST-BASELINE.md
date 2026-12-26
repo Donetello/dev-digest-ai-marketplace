@@ -2,7 +2,8 @@
 
 What one short run of the SDD workflow costs, one optimisation, and whether quality survived it.
 
-> **Not measured yet.** The tables are empty on purpose. A number appears here only together with the run it comes from.
+> **Status:** the baseline is measured, the optimisation is not made yet. One grader has to be repaired before the two can be
+> compared, see [Pass rate](#pass-rate). A number appears here only together with the run it comes from.
 
 ## Scenario
 
@@ -59,23 +60,43 @@ runs. If the difference is within the spread, the result is "no measurable diffe
 
 | Field | Value |
 |---|---|
-| Plugin and commit SHA | not measured yet |
-| Model | not measured yet |
-| Claude Code version | not measured yet |
-| Date, cases x runs | not measured yet |
+| Plugin and commit SHA | `sdd-engineering` 1.0.0 (untagged), `84f20a6773ac7ff1d46de1af09aadc8d967069ac` |
+| Models | main session and SDD agents `claude-opus-5-6`, `researcher` `claude-sonnet-5-6`, judge `claude-haiku-5-5` |
+| Claude Code version | 2.1.358, Windows 11 |
+| Date, cases x runs | 2026-12-26, 2 x 5, two at a time |
+| Raw numbers | [cost/baseline.json](cost/baseline.json) |
 
-| Metric | Median | Min - max |
+| Metric, one workflow | Median | Min - max |
 |---|---|---|
-| Input tokens | not measured yet | |
-| Output tokens | not measured yet | |
-| Cache write tokens | not measured yet | |
-| Cache read tokens | not measured yet | |
-| API calls | not measured yet | |
-| Tool calls | not measured yet | |
-| Cost per run, USD | not measured yet | |
-| Latency | not measured yet | |
+| Input tokens | 36 | 34 - 38 |
+| Output tokens | 24 717 | 24 588 - 27 907 |
+| Cache write tokens | 80 112 | 76 280 - 119 956 |
+| Cache read tokens | 298 794 | 256 426 - 331 155 |
+| API calls | 18 | 16 - 18 |
+| Tool calls | 30 | 28 - 38 |
+| Cost per run, USD | 1.025 | 1.016 - 1.272 |
+| Latency, s (both steps added) | 218 | 202 - 237 |
 
-Pass rate: not measured yet. Critical errors: not measured yet. **Cost per successful workflow: not measured yet.**
+| Step | Median cost, USD | Min - max | Median latency, s | Passed |
+|---|---|---|---|---|
+| request to spec | 0.636 | 0.614 - 0.830 | 143 | 3 of 5 |
+| approved spec to plan | 0.389 | 0.384 - 0.441 | 76 | 5 of 5 |
+
+**Cost per successful workflow: $1.792** ($5.377 for five runs, three of them successful). Infrastructure failures: none.
+
+The first run is the most expensive one in both steps. The first runs write more to the cache, probably because later runs
+reuse a prefix that the earlier ones stored. Compare medians, and start the second measurement with a cold cache too: more
+than an hour after the last run.
+
+### Pass rate
+
+As measured: 3 of 5. Both failures are the `llm` grader `what-not-how`, which rejected two specs with three votes each. Read
+by a person, both specs hold only observable behaviour. They name `src/server.js` and `src/orders.js` as facts about the
+product, which the criterion allows and which the three accepted specs do as well. So this is noise of the grader on a long
+text, not a defect of `spec-creator`. Critical errors found: none.
+
+The result is not corrected by hand. Until the grader is repaired, pass rate and cost per successful workflow say more about
+the judge than about the workflow, and cannot decide on an optimisation. Cost, latency and tokens do not depend on it.
 
 ## Optimisation
 
@@ -94,12 +115,12 @@ write, so the alternative is to remove what the prompt says twice, or the second
 
 | Metric (median) | Before | After | Difference | Spread of the baseline |
 |---|---|---|---|---|
-| Cost per run, USD | not measured yet | | | |
-| Latency | not measured yet | | | |
-| Input + cache tokens | not measured yet | | | |
-| API calls | not measured yet | | | |
-| Pass rate | not measured yet | | | |
-| Critical errors | not measured yet | | | |
-| **Cost per successful workflow** | not measured yet | | | |
+| Cost per run, USD | 1.025 | not measured yet | | 1.016 - 1.272 |
+| Latency, s | 218 | not measured yet | | 202 - 237 |
+| Input + cache tokens | 378 942 | not measured yet | | 343 839 - 437 166 |
+| API calls | 18 | not measured yet | | 16 - 18 |
+| Pass rate | 3 of 5 (grader noise) | not measured yet | | |
+| Critical errors | 0 | not measured yet | | |
+| **Cost per successful workflow** | $1.792 (grader noise) | not measured yet | | |
 
 **Decision:** open.
