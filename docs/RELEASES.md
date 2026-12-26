@@ -82,6 +82,14 @@ a dependency is looked up in the marketplace of the plugin that declares it. Eac
 }
 ```
 
+The branch shares no history with `main` and holds nothing but this catalog and a README. To move the channel, change `ref`
+and `sha` of the released plugins in one commit on `stable`, check it with `claude plugin validate . --strict`, install from it
+and run the smoke test. Moving it back is a new commit too, never a force push. The workflows do not run on this branch.
+
+| Date | Commit on `stable` | sdd-engineering | the three others | Checked |
+|---|---|---|---|---|
+| 2026-12-26 | `3be7d80` | 1.0.0 | 1.0.0 | installed from GitHub in an empty configuration: no errors, files equal to the tags; smoke test 2 of 2 on the tag |
+
 With both fields set, `sha` decides what is installed and `ref` tells the reader what it is.
 
 **Dependencies are less pinned than they look.** A range such as `^1.0.0` resolves to the highest matching tag, so the
@@ -126,8 +134,12 @@ In the project where the plugin is installed:
 
    ```bash
    git switch --detach sdd-engineering--v1.0.0
-   claude plugin eval . --eval-dir plugins/sdd-engineering/evals --tag smoke --runs 1 --scaffold --no-publish
+   claude plugin eval . --eval-dir plugins/sdd-engineering/evals --tag smoke --runs 1 --ablation none \
+     --scaffold --trust-plugin --no-publish
    ```
+
+   `--trust-plugin` says that you trust this code; without it the command asks, and stops where it cannot ask. Two cases, $0.29
+   on 2026-12-26.
 4. In the project itself, ask for a spec of a small feature: `sdd-engineering:spec-creator` answers with questions.
 
 ### Rehearsal log
